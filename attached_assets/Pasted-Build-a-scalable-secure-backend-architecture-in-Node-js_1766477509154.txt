@@ -1,0 +1,183 @@
+Build a scalable, secure backend architecture in Node.js (Express) for an Employee Mood Prediction & Analytics Platform.
+
+The system must support Google OAuth 2.0 sign-in, role-based access (Employee / Manager), and be designed for enterprise-level scalability.
+
+🧱 Tech Stack (Strict)
+
+Node.js (LTS)
+
+Express.js
+
+MongoDB (Mongoose ODM)
+
+Google OAuth 2.0
+
+JWT (Access + Refresh Tokens)
+
+Redis (session / token caching)
+
+Environment-based configuration
+
+🎯 Authentication Requirements
+Google OAuth Flow
+
+Use Google OAuth 2.0 Authorization Code Flow
+
+Backend handles OAuth (frontend never talks to Google directly)
+
+On successful Google login:
+
+Verify Google ID token
+
+Create or fetch user from database
+
+Assign role: EMPLOYEE or MANAGER
+
+Issue JWT access token + refresh token
+
+👥 User Model (MongoDB)
+
+Design a future-proof User schema:
+
+email (unique, indexed)
+
+name
+
+profileImage
+
+role (EMPLOYEE | MANAGER)
+
+googleId
+
+status (ACTIVE | INVITED | DISABLED)
+
+lastLoginAt
+
+createdAt / updatedAt
+
+Add proper indexes for:
+
+email
+
+googleId
+
+role
+
+🔐 Token Strategy (Scalability First)
+
+Short-lived Access Token (15 min)
+
+Long-lived Refresh Token (stored securely)
+
+Refresh tokens stored in:
+
+Redis (fast lookup, revocation)
+
+DB fallback for persistence
+
+APIs required:
+
+POST /auth/google
+
+POST /auth/refresh
+
+POST /auth/logout
+
+🧩 Role-Based Access Control (RBAC)
+
+Implement middleware:
+
+authenticateUser
+
+authorizeRoles(['MANAGER'])
+
+Managers can:
+
+Create groups
+
+Add employees
+
+View analytics
+
+Employees can:
+
+Submit mood check-ins
+
+View personal history
+
+🏗️ Backend Architecture Guidelines
+
+Follow clean architecture:
+
+src/
+├── config/
+│   ├── env.js
+│   ├── googleOAuth.js
+│   └── database.js
+├── modules/
+│   ├── auth/
+│   │   ├── auth.controller.js
+│   │   ├── auth.service.js
+│   │   ├── auth.routes.js
+│   │   └── auth.middleware.js
+│   ├── users/
+│   ├── groups/
+│   └── moods/
+├── utils/
+├── app.js
+└── server.js
+
+
+Controllers = HTTP only
+
+Services = business logic
+
+No fat controllers
+
+🔄 Multi-Tenant Readiness
+
+Design user records so they can belong to:
+
+multiple groups
+
+one manager
+
+Avoid hard-coding org logic
+
+Prepare for future organizationId
+
+🔒 Security Best Practices
+
+Validate Google ID token audience & issuer
+
+Never trust frontend role assignment
+
+Rate limit auth endpoints
+
+Sanitize inputs
+
+Helmet + CORS setup
+
+🚀 Scalability Expectations
+
+Stateless backend (JWT-based)
+
+Redis for token/session performance
+
+MongoDB indexes for fast lookups
+
+Ready for horizontal scaling (Docker-friendly)
+
+📦 Output Expectation
+
+Complete, runnable backend code
+
+Clean folder structure
+
+Environment variable examples
+
+Clear comments explaining OAuth flow
+
+Code quality suitable for production deployment
+
+Do NOT generate frontend code. Focus strictly on backend.
